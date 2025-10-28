@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nabila's Portfolio</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif;}
+  body {
+    background:#f7f7f7;
+    color:#111;
+    overflow-x:hidden;
+  }
+
+  /* Navbar */
+  header {
+    position: fixed;
+    top:0;
+    left:0;
+    width:100%;
+    background:rgba(255,255,255,0.8);
+    padding:1rem 2rem;
+    z-index:1000;
+    backdrop-filter: blur(10px);
+  }
+  nav ul {
+    display:flex;
+    justify-content:center;
+    list-style:none;
+    gap:2rem;
+  }
+  nav ul li a {
+    color:#333;
+    text-decoration:none;
+    font-weight:500;
+    transition:0.3s;
+  }
+  nav ul li a:hover { color:#2aa198; border-bottom:2px solid #2aa198; }
+
+  /* Horizontal Scroll */
+  .horizontal-scroll {
+    display:flex;
+    flex-wrap:nowrap;
+    overflow-x:auto;
+    scroll-snap-type:x mandatory;
+    height:100vh;
+    scroll-behavior: smooth;
+  }
+  .horizontal-scroll::-webkit-scrollbar { height:8px; }
+  .horizontal-scroll::-webkit-scrollbar-thumb {
+    background:#2aa198;
+    border-radius:4px;
+  }
+
+  /* Sections */
+  section {
+    min-width:100vw;
+    height:100vh;
+    flex-shrink:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:2rem;
+    scroll-snap-align:start;
+  }
+
+  /* BG Pastel */
+  #home { background:#dcebe6; }
+  #skills { background:#e8f1f0; }
+  #experience { background:#f2f5f7; }
+  #education { background:#d9ecea; }
+  #portfolio { background:#f0f4f5; }
+  #contact { background:#e4efee; }
+
+  /* Home */
+  #home {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:4rem;
+    color:#111;
+  }
+  .home-text { flex:1; display:flex; flex-direction:column; align-items:flex-start; }
+  .home-text h1 { font-size:4rem; margin-bottom:1rem; }
+  .highlight { color:#2aa198; }
+  .home-text h3 { font-size:2rem; color:#444; }
+
+  .home-image { flex:1; display:flex; justify-content:flex-start; align-items:center; }
+  .profile-pic {
+    width:320px; height:420px; object-fit:cover; margin-left:65%;
+    box-shadow:0 8px 25px rgba(0,0,0,0.2); border:none; border-radius:1rem;
+  }
+
+  /* Skills */
+  #skills { flex-direction:column; justify-content:center; text-align:center; }
+  h2 { font-size:2.5rem; color:#2aa198; margin-bottom:2rem; }
+
+  .skills-container {
+    display:flex; gap:2rem; flex-wrap:wrap; justify-content:center;
+  }
+
+  .card {
+    background:#fff; border:1px solid #2aa198; padding:1.5rem 2rem;
+    border-radius:1rem; width:220px; text-align:center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.6s ease;
+    opacity:0; animation: fadeIn 1.2s ease forwards; cursor:pointer;
+  }
+  .card:hover { transform:translateY(-5px) scale(1.03); box-shadow:0 6px 25px rgba(42,161,152,0.3); }
+  .card img { width:80px; height:80px; object-fit:contain; margin-bottom:1rem; }
+  .card h3 { font-size:1.2rem; color:#2aa198; margin-bottom:0.5rem; }
+
+  @keyframes fadeIn { from {opacity:0; transform:translateY(20px);} to {opacity:1; transform:translateY(0);} }
+
+  /* Experience */
+  #experience { flex-direction:column; text-align:center; color:#333; }
+  .exp-container { display:flex; flex-direction:column; align-items:center; gap:1.5rem; }
+  .exp-item {
+    background:white; width:60%; border-left:5px solid #2aa198;
+    padding:1.5rem; border-radius:10px; text-align:left;
+    display:flex; align-items:center; gap:1rem;
+    box-shadow:0 5px 20px rgba(0,0,0,0.05);
+  }
+  .exp-item img { width:60px; }
+  .exp-item h4 { color:#2aa198; margin-bottom:0.3rem; }
+
+  /* Education */
+  #education { flex-direction:column; text-align:center; color:#333; }
+  .edu-container { display:flex; flex-direction:column; align-items:center; gap:1.5rem; }
+  .edu-item {
+    background:white; width:60%; padding:1.5rem;
+    border-radius:10px; text-align:left;
+    display:flex; align-items:center; gap:1rem;
+    border-left:5px solid #2aa198;
+    box-shadow:0 5px 20px rgba(0,0,0,0.05);
+  }
+  .edu-item img { width:60px; }
+  .edu-item h4 { color:#2aa198; margin-bottom:0.3rem; }
+
+  /* Portfolio Section */
+  #portfolio {
+    flex-direction:column; text-align:center;
+  }
+  .projects-container {
+    display:flex; flex-direction:column; gap:2rem; align-items:flex-end;
+    width:80%;
+  }
+  .project-card {
+    background:white; border-left:5px solid #2aa198;
+    padding:1.5rem; border-radius:1rem;
+    width:65%; box-shadow:0 5px 25px rgba(0,0,0,0.05);
+    text-align:left; transition: transform 0.3s ease;
+  }
+  .project-card:hover { transform:translateX(-10px); }
+  .project-card img.icon {
+    width:60px; height:60px; margin-right:1rem; vertical-align:middle;
+  }
+  .project-card h4 { color:#2aa198; margin-bottom:0.3rem; }
+
+  .project-images {
+    display:flex; gap:10px; flex-wrap:wrap; margin-top:1rem;
+  }
+  .project-images img {
+    width:150px; border-radius:10px; box-shadow:0 0 10px rgba(0,0,0,0.1);
+    transition:transform 0.3s ease;
+  }
+  .project-images img:hover { transform:scale(1.05); }
+
+  /* Popup Gallery */
+  .popup {
+    position:fixed; top:0; left:0; width:100%; height:100%;
+    background:rgba(0,0,0,0.7); display:none; justify-content:center; align-items:center;
+    z-index:2000;
+    animation: fadeInPopup 0.5s ease;
+  }
+  @keyframes fadeInPopup {
+    from { opacity:0; }
+    to { opacity:1; }
+  }
+
+  .popup-content {
+    background:#fff; padding:2rem; border-radius:1rem;
+    max-width:90%; max-height:85%; overflow-y:auto;
+    text-align:center; box-shadow:0 10px 30px rgba(0,0,0,0.2);
+    animation: zoomIn 0.4s ease;
+  }
+  @keyframes zoomIn {
+    from { transform:scale(0.8); opacity:0; }
+    to { transform:scale(1); opacity:1; }
+  }
+
+  .popup-content img {
+    width:350px; margin:15px; border-radius:10px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.15);
+    transition:transform 0.3s ease;
+  }
+  .popup-content img:hover { transform:scale(1.05); }
+  .close-btn {
+    position:absolute; top:20px; right:30px; font-size:2.5rem; cursor:pointer; color:white;
+  }
+
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="horizontal-scroll">
+  <!-- HOME -->
+  <section id="home">
+    <div class="home-text">
+      <h1><span class="highlight">HELLO I'M NABILA</span></h1>
+      <h3 id="typed-text"></h3><span class="cursor">|</span>
+    </div>
+    <div class="home-image">
+      <img src="nabilaporto.jpg" alt="Profile Picture" class="profile-pic">
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skills-container">
+      <div class="card" data-skill="python">
+        <h3>Python</h3>
+        <p>Data analysis, AI modeling, and automation.</p>
+      </div>
+
+      <div class="card" data-skill="sql">
+        <h3>SQL</h3>
+        <p>Query optimization, joins, and data management.</p>
+      </div>
+
+      <div class="card" data-skill="ml">
+        <h3>Machine Learning</h3>
+        <p>Classification, regression, and model evaluation.</p>
+      </div>
+    </div>
+  </section>
+
+ <!-- EXPERIENCE -->
+<section id="experience">
+  <h2>Experience</h2>
+  <div class="exp-container">
+
+  <!-- Data Science Center -->
+<div class="exp-item" data-exp="dsc">
+  <img src="BG DSC.png" alt="DSC Logo" class="exp-icon">
+  <div class="exp-content">
+    <h4>Data Science Intern - DATA SCIENCE CENTER</h4>
+    <p>
+      I contributed to developing an educational tool focused on Machine Learning
+      to support learning for aspiring Data Analysts.
+    </p>
+  </div>
+</div>
+</div>
+<br>
+<!-- BANGKIT ACADEMY-->
+<div class="exp-container" data-exp="bangkit">
+  <div class="exp-item">
+    <img src="LOGO BANGKIT.png" alt="BANGKIT LOGO" class="exp-icon">
+    <div class="exp-content">
+      <h4> Bangkit Academy</h4>
+      <p>
+      I joined the Bangkit 2024 Machine Learning Cohort
+      supported by <br> Google, Tokopedia,
+      and Traveloka, where I learned end-to-end machine learning project development.
+      </p>
+    </div>
+  </div>
+</div>
+</section>
+
+<style>
+  #experience {
+    flex-direction: column;
+    text-align: center;
+    color: #333;
+  }
+
+  .exp-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .exp-item {
+    background: white;
+    width: 70%;
+    border-left: 5px solid #2aa198;
+    padding: 2rem;
+    border-radius: 1rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+  }
+
+  .exp-icon {
+    width: 70px;
+    flex-shrink: 0;
+  }
+
+  .exp-content {
+    flex: 1;
+  }
+
+  .exp-content h4 {
+    color: #2aa198;
+    margin-bottom: 0.5rem;
+  }
+
+  .exp-content p {
+    margin-bottom: 1rem;
+    color: #444;
+  }
+
+  .exp-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+  }
+
+  .exp-gallery img {
+    width: 100%;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+    cursor: pointer;
+  }
+
+  .exp-gallery img:hover {
+    transform: scale(1.05);
+  }
+</style>
+
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <h2>Education</h2>
+    <div class="edu-container">
+      <div class="edu-item">
+        <img src="https://img.icons8.com/color/96/graduation-cap.png" alt="Cap Icon">
+        <div>
+          <h4>Bachelor of Mathematics</h4>
+          <p>Specialized in AI and Data Science | University of Lampung</p>
+        </div>
+      </div>
+      <div class="edu-item">
+        <img src="https://img.icons8.com/color/96/certificate.png" alt="Certificate Icon">
+        <div>
+          <h4>Machine Learning Certificate</h4>
+          <p>Completed advanced ML program on Coursera (DeepLearning.AI)</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section id="portfolio">
+    <h2>Portfolio</h2>
+    <div class="projects-container">
+
+      <div class="project-card">
+        <img class="icon" src="https://img.icons8.com/color/96/experimental-acne-treatment.png" alt="Acne Icon">
+        <h4>ACNEVISION</h4>
+        <p>AI model for acne detection and classification. Built with TensorFlow and Streamlit.</p>
+      </div>
+
+      <div class="project-card">
+        <img class="icon" src="https://img.icons8.com/color/96/heart-with-pulse.png" alt="Heart Icon">
+        <h4>HEARTIFY</h4>
+        <p>Machine learning model for heart disease prediction using patient health indicators.</p>
+      </div>
+
+      <div class="project-card">
+        <img class="icon" src="https://img.icons8.com/color/96/website.png" alt="Website Icon">
+        <h4>PORTFOLIO WEBSITE</h4>
+        <p>Modern, horizontally scrolling web portfolio built with HTML, CSS, and JS animations.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+<section id="contact">
+  <h2>Contact</h2>
+  <div class="contact-container">
+    <p>Let's connect! You can reach me on:</p>
+    <div class="social-icons">
+      <a href="https://www.linkedin.com/in/nabila-syaida-ramdani-42369621b/" target="_blank">
+        <img src="https://img.icons8.com/color/96/linkedin.png" alt="LinkedIn Icon">
+      </a>
+
+      <a href="https://github.com/NabilaSyaidaRamdani" target="_blank">
+        <img src="https://img.icons8.com/ios-filled/100/000000/github.png" alt="GitHub Icon">
+      </a>
+
+      <a href="https://www.instagram.com/" target="_blank">
+        <img src="https://img.icons8.com/color/96/instagram-new.png" alt="Instagram Icon">
+      </a>
+
+      <a href="mailto:nabila87611@gmail.com">
+        <img src="https://img.icons8.com/color/96/gmail-new.png" alt="Email Icon">
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  #contact {
+    flex-direction:column;
+    text-align:center;
+    color:#333;
+    padding:4rem 2rem;
+  }
+
+  .contact-container {
+    margin-top:1rem;
+    animation: fadeInUp 1.2s ease forwards;
+    opacity:0;
+  }
+
+  .contact-container p {
+    font-size:1.2rem;
+    margin-bottom:1.5rem;
+    color:#444;
+  }
+
+  .social-icons {
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:2rem;
+    flex-wrap:wrap;
+  }
+
+  .social-icons a img {
+    width:65px;
+    height:65px;
+    border-radius:50%;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    opacity:0;
+    animation: fadeInUp 1.2s ease forwards;
+  }
+
+  /* Animasi masuk satu per satu */
+  .social-icons a:nth-child(1) img { animation-delay:0.2s; }
+  .social-icons a:nth-child(2) img { animation-delay:0.4s; }
+  .social-icons a:nth-child(3) img { animation-delay:0.6s; }
+  .social-icons a:nth-child(4) img { animation-delay:0.8s; }
+
+  /* Efek hover */
+  .social-icons a img:hover {
+    transform:scale(1.15) translateY(-5px);
+    box-shadow:0 10px 25px rgba(42,161,152,0.4);
+  }
+
+  /* Keyframes animasi */
+  @keyframes fadeInUp {
+    from {
+      opacity:0;
+      transform:translateY(30px);
+    }
+    to {
+      opacity:1;
+      transform:translateY(0);
+    }
+  }
+</style>
+
+</div>
+
+<!-- POPUP GALLERY -->
+<div class="popup" id="popup">
+  <span class="close-btn" id="closePopup">&times;</span>
+  <div class="popup-content" id="popupContent"></div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  // === Typewriter Effect ===
+  const typedText = document.getElementById("typed-text");
+  const words = ["Data Scientist", "Machine Learning Enthusiast", "Researcher in Computer Science"];
+  let i=0, j=0, isDeleting=false;
+
+  function typeEffect() {
+    const currentWord = words[i];
+    typedText.textContent = isDeleting
+      ? currentWord.substring(0, j--)
+      : currentWord.substring(0, j++);
+
+    if (!isDeleting && j === currentWord.length + 1) {
+      isDeleting = true;
+      setTimeout(typeEffect, 2000);
+    } else if (isDeleting && j < 0) {
+      isDeleting = false;
+      i = (i + 1) % words.length;
+      setTimeout(typeEffect, 200);
+    } else {
+      setTimeout(typeEffect, isDeleting ? 80 : 120);
+    }
+  }
+  typeEffect();
+
+
+  // === Popup Skill Gallery ===
+  const popup = document.getElementById("popup");
+  const popupContent = document.getElementById("popupContent");
+  const closePopup = document.getElementById("closePopup");
+
+  const galleries = {
+    python: ["PYTHON1.png", "PYTHON 2.png", "PYTHON 3.png"],
+    sql: ["SQL 1.png", "SQL 2.png", "SQL 3.png"],  // tambahkan gambar SQL di sini
+    ml: ["ML 1.png", "ML 2.png", "ML 3.png"]
+  };
+
+  document.querySelectorAll(".card").forEach(card => {
+    card.addEventListener("click", () => {
+      const skill = card.dataset.skill;
+      const imgs = galleries[skill] || [];
+
+      // Buat judul popup
+      let title = "";
+      if (skill === "python") title = "Python Projects";
+      else if (skill === "sql") title = "SQL Projects";
+      else if (skill === "ml") title = "Machine Learning Projects";
+
+      // Isi popup dengan judul + gambar
+      popupContent.innerHTML = `
+        <h2 class="popup-title">${title}</h2>
+        <div class="popup-gallery">
+          ${imgs.map((src, index) => 
+            `<img src="${src}" alt="${skill} project" style="animation-delay:${index * 0.2}s;">`
+          ).join("")}
+        </div>
+      `;
+      popup.style.display = "flex";
+    });
+  });
+
+  closePopup.addEventListener("click", () => {
+    popup.style.animation = "fadeInPopup 0.3s reverse";
+    setTimeout(() => { 
+      popup.style.display = "none"; 
+      popup.style.animation = "";
+    }, 300);
+  });
+});
+
+function openPopup(imgSrc) {
+  const popup = document.getElementById("popup");
+  const popupContent = document.getElementById("popupContent");
+  popupContent.innerHTML = `<img src="${imgSrc}" alt="DSC Full Image">`;
+  popup.style.display = "flex";
+}
+
+document.getElementById("closePopup").onclick = function() {
+  document.getElementById("popup").style.display = "none";
+};
+
+window.onclick = function(e) {
+  if (e.target == document.getElementById("popup")) {
+    document.getElementById("popup").style.display = "none";
+  }
+};
+
+</script>
+</body>
+</html>
